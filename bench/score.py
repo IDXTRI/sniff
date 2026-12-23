@@ -211,6 +211,7 @@ def table(groups: dict[str, dict]) -> str:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("sets", nargs="+", choices=list(scenarios.SETS))
     parser.add_argument("--only", default="", help="only recordings with this in their name")
