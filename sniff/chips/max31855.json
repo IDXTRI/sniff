@@ -1,0 +1,16 @@
+{
+  "id": "max31855",
+  "name": "MAX31855",
+  "what": "oven and flame thermometer (thermocouple)",
+  "source": {"title": "Maxim MAX31855 data sheet", "revision": "copy hosted by Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/MAX31855.pdf", "where": "Tables 2 to 5, page 10"},
+  "spi": {"modes": [0], "max_hz": 5000000},
+  "talks": "frame",
+  "length": 4,
+  "zero": "0x00020008",
+  "zero_usually": "0x00010007",
+  "say": "The probe is at {temperature}, the board at {board temperature}.",
+  "fields": [
+    {"quantity": "temperature", "unit": "°C", "bits": [31, 18], "signed": true, "scale": 0.25, "digits": 2, "range": [-270, 1800]},
+    {"quantity": "board temperature", "unit": "°C", "bits": [15, 4], "signed": true, "scale": 0.0625, "digits": 4, "range": [-55, 127]}
+  ]
+}

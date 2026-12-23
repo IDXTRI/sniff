@@ -1,0 +1,41 @@
+{
+  "id": "mpu6050",
+  "name": "MPU-6050",
+  "what": "motion sensor",
+  "source": {"title": "InvenSense RM-MPU-6000A register map", "revision": "document RM-MPU-6000A-00", "url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/RM-MPU-6000A.pdf", "where": "sections 4.4, 4.5, 4.17 to 4.19, 4.32"},
+  "note": "The ID 0x68 is also given by copies of this chip.",
+  "i2c": {"addresses": ["0x68-0x69"], "max_hz": 400000},
+  "talks": "registers",
+  "registers": {
+    "0x0D-0x10": {"name": "self test", "access": "rw"},
+    "0x19": {"name": "sample rate", "access": "rw"},
+    "0x1A": {"name": "smoothing", "access": "rw", "zero": "0xC0"},
+    "0x1B": {"name": "rotation range", "access": "rw", "zero": "0x07", "say": "The controller set the rotation range to {value}.", "bits": [4, 3], "map": {"0": "±250 °/s", "1": "±500 °/s", "2": "±1000 °/s", "3": "±2000 °/s"}},
+    "0x1C": {"name": "acceleration range", "access": "rw", "zero": "0x07", "say": "The controller set the acceleration range to {value}.", "bits": [4, 3], "map": {"0": "±2 g", "1": "±4 g", "2": "±8 g", "3": "±16 g"}},
+    "0x23-0x36": {"name": "queue and helper bus", "access": "rw"},
+    "0x37": {"name": "alarm pin", "access": "rw"},
+    "0x38": {"name": "alarms", "access": "rw"},
+    "0x3A": {"name": "alarm status", "access": "r"},
+    "0x3B-0x40": {"name": "acceleration", "access": "r"},
+    "0x41-0x42": {"name": "temperature", "access": "r"},
+    "0x43-0x48": {"name": "rotation", "access": "r"},
+    "0x49-0x60": {"name": "helper sensor data", "access": "r"},
+    "0x63-0x6A": {"name": "control", "access": "rw"},
+    "0x6B": {"name": "power", "access": "rw", "say": "The controller {value}.", "bits": [6, 6], "map": {"0": "woke the chip up", "1": "put the chip to sleep"}},
+    "0x6C": {"name": "power 2", "access": "rw"},
+    "0x72-0x74": {"name": "queue", "access": "rw"},
+    "0x75": {"name": "chip number", "access": "r", "id": "0x68"}
+  },
+  "readings": [
+    {"at": "0x3B", "length": 6, "say": "It feels {acceleration x}, {acceleration y} and {acceleration z} along its three axes.", "fields": [
+      {"quantity": "acceleration x", "unit": "g", "bytes": [0, 2], "signed": true, "digits": 3, "scale_from": {"register": "0x1C", "bits": [4, 3], "map": {"0": 0.00006103515625, "1": 0.0001220703125, "2": 0.000244140625, "3": 0.00048828125}, "default": "0", "assume": "the power-on range of ±2 g"}},
+      {"quantity": "acceleration y", "unit": "g", "bytes": [2, 2], "signed": true, "digits": 3, "scale_from": {"register": "0x1C", "bits": [4, 3], "map": {"0": 0.00006103515625, "1": 0.0001220703125, "2": 0.000244140625, "3": 0.00048828125}, "default": "0", "assume": "the power-on range of ±2 g"}},
+      {"quantity": "acceleration z", "unit": "g", "bytes": [4, 2], "signed": true, "digits": 3, "scale_from": {"register": "0x1C", "bits": [4, 3], "map": {"0": 0.00006103515625, "1": 0.0001220703125, "2": 0.000244140625, "3": 0.00048828125}, "default": "0", "assume": "the power-on range of ±2 g"}}]},
+    {"at": "0x41", "length": 2, "say": "The chip itself is at {temperature}.", "fields": [
+      {"quantity": "temperature", "unit": "°C", "signed": true, "scale": 0.00294117647, "offset": 36.53, "digits": 1, "range": [-40, 85]}]},
+    {"at": "0x43", "length": 6, "say": "It turns at {rotation x}, {rotation y} and {rotation z}.", "fields": [
+      {"quantity": "rotation x", "unit": "°/s", "bytes": [0, 2], "signed": true, "digits": 1, "scale_from": {"register": "0x1B", "bits": [4, 3], "map": {"0": 0.00763358779, "1": 0.01526717557, "2": 0.03048780488, "3": 0.06097560976}, "default": "0", "assume": "the power-on range of ±250 °/s"}},
+      {"quantity": "rotation y", "unit": "°/s", "bytes": [2, 2], "signed": true, "digits": 1, "scale_from": {"register": "0x1B", "bits": [4, 3], "map": {"0": 0.00763358779, "1": 0.01526717557, "2": 0.03048780488, "3": 0.06097560976}, "default": "0", "assume": "the power-on range of ±250 °/s"}},
+      {"quantity": "rotation z", "unit": "°/s", "bytes": [4, 2], "signed": true, "digits": 1, "scale_from": {"register": "0x1B", "bits": [4, 3], "map": {"0": 0.00763358779, "1": 0.01526717557, "2": 0.03048780488, "3": 0.06097560976}, "default": "0", "assume": "the power-on range of ±250 °/s"}}]}
+  ]
+}

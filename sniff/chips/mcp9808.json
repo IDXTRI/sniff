@@ -1,0 +1,23 @@
+{
+  "id": "mcp9808",
+  "name": "MCP9808",
+  "what": "temperature sensor",
+  "source": {"title": "Microchip MCP9808 data sheet, DS25095A", "revision": "2011", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf", "where": "Registers 5-1 to 5-7"},
+  "i2c": {"addresses": ["0x18-0x1F"], "max_hz": 400000},
+  "talks": "registers",
+  "wide": true,
+  "registers": {
+    "0x01": {"name": "settings", "length": 2, "access": "rw", "zero": "0xF800"},
+    "0x02": {"name": "upper alarm limit", "length": 2, "access": "rw", "zero": "0xE003"},
+    "0x03": {"name": "lower alarm limit", "length": 2, "access": "rw", "zero": "0xE003"},
+    "0x04": {"name": "critical limit", "length": 2, "access": "rw", "zero": "0xE003"},
+    "0x05": {"name": "temperature", "length": 2, "access": "r"},
+    "0x06": {"name": "maker number", "length": 2, "access": "r", "id": "0x0054"},
+    "0x07": {"name": "chip number", "length": 2, "access": "r", "id": "0x0400", "id_mask": "0xFF00"},
+    "0x08": {"name": "precision", "length": 1, "access": "rw", "zero": "0xFC"}
+  },
+  "readings": [
+    {"at": "0x05", "length": 2, "say": "It is {temperature}.", "fields": [
+      {"quantity": "temperature", "unit": "°C", "bits": [12, 0], "signed": true, "scale": 0.0625, "digits": 4, "range": [-40, 125]}]}
+  ]
+}

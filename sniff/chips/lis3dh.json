@@ -1,0 +1,31 @@
+{
+  "id": "lis3dh",
+  "name": "LIS3DH",
+  "what": "motion sensor",
+  "source": {"title": "ST LIS3DH data sheet, DocID17530", "revision": "Rev 2, December 2016", "url": "https://www.st.com/resource/en/datasheet/lis3dh.pdf", "where": "sections 6.1, 6.2 and 8, sensitivity in Table 4"},
+  "i2c": {"addresses": ["0x18-0x19"], "max_hz": 400000},
+  "spi": {"modes": [3, 0], "read_bit": 7, "multi_bit": 6, "max_hz": 10000000},
+  "talks": "registers",
+  "increment_bit": 7,
+  "registers": {
+    "0x07": {"name": "extra input status", "access": "r"},
+    "0x08-0x0D": {"name": "extra inputs", "access": "r"},
+    "0x0F": {"name": "chip number", "access": "r", "id": "0x33"},
+    "0x1E-0x1F": {"name": "extra settings", "access": "rw"},
+    "0x20": {"name": "rate and axes", "access": "rw"},
+    "0x21": {"name": "filter", "access": "rw"},
+    "0x22": {"name": "alarm pin", "access": "rw"},
+    "0x23": {"name": "range", "access": "rw", "say": "The controller set the range to {value}.", "bits": [5, 4], "map": {"0": "±2 g", "1": "±4 g", "2": "±8 g", "3": "±16 g"}},
+    "0x24-0x26": {"name": "settings", "access": "rw"},
+    "0x27": {"name": "status", "access": "r"},
+    "0x28-0x2D": {"name": "acceleration", "access": "r"},
+    "0x2E-0x2F": {"name": "queue", "access": "rw"},
+    "0x30-0x3F": {"name": "alarms", "access": "rw"}
+  },
+  "readings": [
+    {"at": "0x28", "length": 6, "say": "It feels {acceleration x}, {acceleration y} and {acceleration z} along its three axes.", "fields": [
+      {"quantity": "acceleration x", "unit": "g", "bytes": [0, 2], "order": "little", "bits": [15, 4], "signed": true, "digits": 3, "scale_from": {"register": "0x23", "bits": [5, 4], "map": {"0": 0.001, "1": 0.002, "2": 0.004, "3": 0.012}, "default": "0", "assume": "the power-on range of ±2 g"}},
+      {"quantity": "acceleration y", "unit": "g", "bytes": [2, 2], "order": "little", "bits": [15, 4], "signed": true, "digits": 3, "scale_from": {"register": "0x23", "bits": [5, 4], "map": {"0": 0.001, "1": 0.002, "2": 0.004, "3": 0.012}, "default": "0", "assume": "the power-on range of ±2 g"}},
+      {"quantity": "acceleration z", "unit": "g", "bytes": [4, 2], "order": "little", "bits": [15, 4], "signed": true, "digits": 3, "scale_from": {"register": "0x23", "bits": [5, 4], "map": {"0": 0.001, "1": 0.002, "2": 0.004, "3": 0.012}, "default": "0", "assume": "the power-on range of ±2 g"}}]}
+  ]
+}

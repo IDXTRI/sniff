@@ -1,0 +1,24 @@
+{
+  "id": "ina219",
+  "name": "INA219",
+  "what": "power meter",
+  "source": {"title": "TI INA219 data sheet, SBOS448G", "revision": "read on 2026-12-23", "url": "https://www.ti.com/lit/ds/symlink/ina219.pdf", "where": "section 8.6, register maps"},
+  "note": "The current depends on a resistor on the board, which no recording can show. So SNIFF gives the voltage across it.",
+  "i2c": {"addresses": ["0x40-0x4F"], "max_hz": 2560000},
+  "talks": "registers",
+  "wide": true,
+  "registers": {
+    "0x00": {"name": "settings", "length": 2, "access": "rw", "zero": "0x4000"},
+    "0x01": {"name": "voltage across the resistor", "length": 2, "access": "r"},
+    "0x02": {"name": "supply voltage", "length": 2, "access": "r", "zero": "0x0004"},
+    "0x03": {"name": "power", "length": 2, "access": "r"},
+    "0x04": {"name": "current", "length": 2, "access": "r"},
+    "0x05": {"name": "calibration", "length": 2, "access": "rw", "zero": "0x0001"}
+  },
+  "readings": [
+    {"at": "0x01", "length": 2, "say": "There are {shunt voltage} across the measuring resistor.", "fields": [
+      {"quantity": "shunt voltage", "unit": "mV", "signed": true, "scale": 0.01, "digits": 2, "range": [-320, 320]}]},
+    {"at": "0x02", "length": 2, "say": "The supply is at {voltage}.", "fields": [
+      {"quantity": "voltage", "unit": "V", "bits": [15, 3], "scale": 0.004, "digits": 3, "range": [0, 26.5]}]}
+  ]
+}

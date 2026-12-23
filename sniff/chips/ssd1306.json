@@ -1,0 +1,21 @@
+{
+  "id": "ssd1306",
+  "name": "SSD1306",
+  "what": "small screen",
+  "source": {"title": "Solomon Systech SSD1306 data sheet", "revision": "Rev 1.1, April 2008", "url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf", "where": "sections 8.1.5, 8.7, 9 and 10.1"},
+  "i2c": {"addresses": ["0x3C-0x3D"], "max_hz": 400000},
+  "talks": "screen ssd1306",
+  "width": 128,
+  "height": 64,
+  "commands": {
+    "0x00-0x0F": {"name": "column, low part"}, "0x10-0x1F": {"name": "column, high part"}, "0x20": {"name": "drawing direction", "arguments": 1},
+    "0x21": {"name": "column window", "arguments": 2}, "0x22": {"name": "page window", "arguments": 2}, "0x26-0x27": {"name": "scroll", "arguments": 6},
+    "0x29-0x2A": {"name": "diagonal scroll", "arguments": 5}, "0x2E-0x2F": {"name": "scrolling off or on"}, "0x40-0x7F": {"name": "first line"},
+    "0x81": {"name": "contrast", "arguments": 1}, "0x8D": {"name": "voltage pump", "arguments": 1}, "0xA0-0xA1": {"name": "mirror sideways"},
+    "0xA3": {"name": "scroll area", "arguments": 2}, "0xA4-0xA5": {"name": "all pixels on"}, "0xA6-0xA7": {"name": "swap dark and light"},
+    "0xA8": {"name": "number of lines", "arguments": 1}, "0xAE-0xAF": {"name": "screen off or on"}, "0xB0-0xB7": {"name": "page"},
+    "0xC0-0xC8": {"name": "mirror up and down"}, "0xD3": {"name": "vertical shift", "arguments": 1}, "0xD5": {"name": "clock", "arguments": 1},
+    "0xD9": {"name": "charge time", "arguments": 1}, "0xDA": {"name": "wiring", "arguments": 1}, "0xDB": {"name": "voltage level", "arguments": 1},
+    "0xE3": {"name": "nothing"}
+  }
+}

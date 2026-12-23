@@ -1,0 +1,25 @@
+{
+  "id": "bh1750",
+  "name": "BH1750",
+  "what": "light sensor",
+  "source": {"title": "ROHM BH1750FVI technical note", "revision": "Rev. C, April 2010", "url": "https://www.elechouse.com/elechouse/images/product/Digital%20light%20Sensor/bh1750fvi-e.pdf", "where": "instruction table, page 5, and examples on page 7"},
+  "note": "The brightness is right for the normal sensitivity. A program can change that setting.",
+  "i2c": {"addresses": ["0x23", "0x5C"], "max_hz": 400000},
+  "talks": "commands",
+  "code_length": 1,
+  "commands": {
+    "0x00": {"name": "sleep"},
+    "0x01": {"name": "wake up"},
+    "0x07": {"name": "clear the last value"},
+    "0x10": {"name": "keep measuring, 1 lx steps", "answer": "light"},
+    "0x11": {"name": "keep measuring, 0.5 lx steps", "answer": "fine light"},
+    "0x13": {"name": "keep measuring, 4 lx steps", "answer": "light"},
+    "0x20": {"name": "measure once, 1 lx steps", "answer": "light"},
+    "0x21": {"name": "measure once, 0.5 lx steps", "answer": "fine light"},
+    "0x23": {"name": "measure once, 4 lx steps", "answer": "light"}
+  },
+  "answers": {
+    "light": {"length": 2, "say": "The light is {light}.", "fields": [{"quantity": "light", "unit": "lx", "scale": 0.8333333333, "digits": 1, "range": [0, 54613]}]},
+    "fine light": {"length": 2, "say": "The light is {light}.", "fields": [{"quantity": "light", "unit": "lx", "scale": 0.4166666667, "digits": 1, "range": [0, 27307]}]}
+  }
+}

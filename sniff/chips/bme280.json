@@ -1,0 +1,46 @@
+{
+  "id": "bme280",
+  "name": "BME280",
+  "what": "temperature, pressure and humidity sensor",
+  "source": {
+    "title": "Bosch BME280 data sheet, BST-BME280-DS001-24",
+    "revision": "Revision 1.24, February 2024",
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+    "where": "sections 4.2.2, 4.2.3, 5.4 and 6"
+  },
+  "note": "The raw numbers mean nothing without the chip's own correction numbers. SNIFF needs to see those being read in the same recording.",
+  "i2c": {"addresses": ["0x76-0x77"], "max_hz": 3400000},
+  "spi": {"modes": [0, 3], "read_bit": 7, "address_or": "0x80", "max_hz": 10000000},
+  "talks": "registers",
+  "registers": {
+    "0x88-0xA1": {"name": "correction numbers", "access": "r"},
+    "0xD0": {"name": "chip number", "access": "r", "id": "0x60"},
+    "0xE0": {"name": "restart", "access": "w"},
+    "0xE1-0xF0": {"name": "correction numbers", "access": "r"},
+    "0xF2": {"name": "humidity settings", "access": "rw", "zero": "0xF8"},
+    "0xF3": {"name": "status", "access": "r"},
+    "0xF4": {
+      "name": "measuring settings",
+      "access": "rw",
+      "say": "The controller told it to {value}.",
+      "bits": [1, 0],
+      "map": {"0": "sleep", "1": "measure once", "2": "measure once", "3": "keep measuring"}
+    },
+    "0xF5": {"name": "filter and pause", "access": "rw"},
+    "0xF7-0xF9": {"name": "raw pressure", "access": "r"},
+    "0xFA-0xFC": {"name": "raw temperature", "access": "r"},
+    "0xFD-0xFE": {"name": "raw humidity", "access": "r"}
+  },
+  "readings": [
+    {
+      "at": "0xF7",
+      "length": 8,
+      "say": "It is {temperature} with {humidity} humidity, at {pressure}.",
+      "fields": [
+        {"quantity": "temperature", "unit": "°C", "formula": "bosch temperature", "digits": 2, "range": [-40, 85]},
+        {"quantity": "pressure", "unit": "hPa", "formula": "bosch pressure", "digits": 2, "range": [300, 1100]},
+        {"quantity": "humidity", "unit": "%", "formula": "bosch humidity", "digits": 1, "range": [0, 100]}
+      ]
+    }
+  ]
+}

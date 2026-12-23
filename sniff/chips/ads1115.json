@@ -1,0 +1,19 @@
+{
+  "id": "ads1115",
+  "name": "ADS1115",
+  "what": "voltage meter",
+  "source": {"title": "TI ADS1115 data sheet, SBAS444E", "revision": "revised December 2024", "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf", "where": "section on the register map"},
+  "i2c": {"addresses": ["0x48-0x4B"], "max_hz": 3400000},
+  "talks": "registers",
+  "wide": true,
+  "registers": {
+    "0x00": {"name": "voltage", "length": 2, "access": "r"},
+    "0x01": {"name": "settings", "length": 2, "access": "rw", "say": "The controller asked it to measure {value}.", "bits": [14, 12], "map": {"0": "input 0 against input 1", "1": "input 0 against input 3", "2": "input 1 against input 3", "3": "input 2 against input 3", "4": "input 0", "5": "input 1", "6": "input 2", "7": "input 3"}},
+    "0x02": {"name": "lower alarm limit", "length": 2, "access": "rw"},
+    "0x03": {"name": "upper alarm limit", "length": 2, "access": "rw"}
+  },
+  "readings": [
+    {"at": "0x00", "length": 2, "say": "It measured {voltage}.", "fields": [
+      {"quantity": "voltage", "unit": "V", "signed": true, "digits": 4, "range": [-5.6, 5.6], "scale_from": {"register": "0x01", "bits": [11, 9], "map": {"0": 0.0001875, "1": 0.000125, "2": 0.0000625, "3": 0.00003125, "4": 0.000015625, "5": 0.0000078125, "6": 0.0000078125, "7": 0.0000078125}, "default": "2", "assume": "the power-on range of ±2.048 V"}}]}
+  ]
+}

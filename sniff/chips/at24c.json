@@ -1,0 +1,13 @@
+{
+  "id": "at24c",
+  "name": "AT24C32 to AT24C256",
+  "what": "memory chip",
+  "source": {"title": "Microchip/Atmel AT24C32/64 (doc 0336) and AT24C128/256 (0670T, March 2007) data sheets", "revision": "0670T", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc0670.pdf", "where": "device addressing, write operations, read operations"},
+  "note": "Smaller memories of this family use one address byte instead of two. They are not described here, and the traffic does not always show which one it is.",
+  "also_there": ["AT24C02 and other small memories with one address byte"],
+  "i2c": {"addresses": ["0x50-0x57"], "max_hz": 1000000},
+  "talks": "memory",
+  "address_bytes": 2,
+  "size": 32768,
+  "page": 64
+}

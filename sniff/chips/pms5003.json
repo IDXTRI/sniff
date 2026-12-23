@@ -1,0 +1,17 @@
+{
+  "id": "pms5003",
+  "name": "PMS5003",
+  "what": "dust sensor",
+  "source": {"title": "Plantower PMS5003 series data manual", "revision": "V2.3, 2016", "url": "https://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf", "where": "Appendix I"},
+  "uart": {"baud": [9600]},
+  "talks": "frames",
+  "start": "42 4D 00 1C",
+  "length": 32,
+  "checksum": "sum of all bytes, last two, high byte first",
+  "say": "The air holds {PM2.5} of fine dust ({PM1.0} very fine, {PM10} coarse).",
+  "fields": [
+    {"quantity": "PM1.0", "unit": "µg/m³", "bytes": [4, 2], "digits": 0},
+    {"quantity": "PM2.5", "unit": "µg/m³", "bytes": [6, 2], "digits": 0},
+    {"quantity": "PM10", "unit": "µg/m³", "bytes": [8, 2], "digits": 0}
+  ]
+}

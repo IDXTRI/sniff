@@ -1,0 +1,25 @@
+{
+  "id": "lm75",
+  "name": "LM75",
+  "what": "temperature sensor",
+  "source": {"title": "NXP LM75B data sheet", "revision": "Rev. 6.1, 6 February 2015", "url": "https://www.nxp.com/docs/en/data-sheet/LM75B.pdf", "where": "Tables 4 to 13"},
+  "note": "Many makers sell an LM75. Some give only 9 bits, so their readings move in steps of 0.5 degrees. The NXP sheet says the five lowest bits are zero.",
+  "i2c": {"addresses": ["0x48-0x4F"], "max_hz": 400000},
+  "talks": "registers",
+  "wide": true,
+  "registers": {
+    "0x00": {"name": "temperature", "length": 2, "access": "r", "zero": "0x001F"},
+    "0x01": {"name": "settings", "length": 1, "access": "rw", "zero": "0xE0"},
+    "0x02": {"name": "lower alarm limit", "length": 2, "access": "rw", "zero_usually": "0x007F"},
+    "0x03": {"name": "upper alarm limit", "length": 2, "access": "rw", "zero_usually": "0x007F"}
+  },
+  "power_on_register": "0x00",
+  "readings": [
+    {"at": "0x00", "length": 2, "say": "It is {temperature}.", "fields": [
+      {"quantity": "temperature", "unit": "°C", "bits": [15, 5], "signed": true, "scale": 0.125, "digits": 3, "range": [-55, 125]}]},
+    {"at": "0x02", "length": 2, "say": "The alarm switches off below {lower limit}.", "fields": [
+      {"quantity": "lower limit", "unit": "°C", "bits": [15, 7], "signed": true, "scale": 0.5, "digits": 1, "range": [-55, 125]}]},
+    {"at": "0x03", "length": 2, "say": "The alarm goes on above {upper limit}.", "fields": [
+      {"quantity": "upper limit", "unit": "°C", "bits": [15, 7], "signed": true, "scale": 0.5, "digits": 1, "range": [-55, 125]}]}
+  ]
+}

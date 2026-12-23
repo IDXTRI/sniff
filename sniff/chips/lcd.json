@@ -1,0 +1,9 @@
+{
+  "id": "lcd",
+  "name": "HD44780 text screen behind a PCF8574",
+  "what": "text screen",
+  "source": {"title": "Hitachi HD44780U data sheet, ADE-207-272(Z), and TI PCF8574 data sheet, SCPS068", "revision": "'99.9 Rev. 0.0", "url": "https://cdn.sparkfun.com/assets/9/5/f/7/b/HD44780.pdf", "where": "HD44780U: Table 6 and the 4-bit interface. PCF8574: device address"},
+  "note": "How the two chips are wired together is not in a data sheet. This file assumes the usual ready-made board: RS, RW, E and light on pins 0 to 3, data on pins 4 to 7.",
+  "i2c": {"addresses": ["0x20-0x27"], "max_hz": 100000},
+  "talks": "screen hd44780"
+}

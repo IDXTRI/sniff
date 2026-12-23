@@ -1,0 +1,9 @@
+{
+  "id": "gps",
+  "name": "GPS receiver",
+  "what": "position receiver",
+  "source": {"title": "NMEA Revealed, Eric S. Raymond", "revision": "read on 2026-12-23", "url": "https://gpsd.gitlab.io/gpsd/NMEA.html", "where": "NMEA Encoding Conventions, GGA, RMC"},
+  "note": "Every maker's receiver speaks this language, so the traffic does not say which one it is.",
+  "uart": {"baud": [4800, 9600, 38400, 115200]},
+  "talks": "nmea"
+}

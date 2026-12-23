@@ -1,0 +1,16 @@
+{
+  "id": "mcp3008",
+  "name": "MCP3008",
+  "what": "8-channel voltage meter",
+  "source": {"title": "Microchip MCP3004/3008 data sheet, DS21295D", "revision": "2008", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21295d.pdf", "where": "Table 5-2, Figure 6-1, Equation 4-2"},
+  "note": "The result is a share of the reference voltage, which no recording shows. So SNIFF gives the number, not volts.",
+  "spi": {"modes": [0, 3], "max_hz": 3600000},
+  "talks": "exchange",
+  "length": 3,
+  "sent": [["0xFF", "0x01"], ["0x80", "0x80"]],
+  "sent_usually": [["0x00", "0x00"], ["0x0F", "0x00"], ["0xFF", "0x00"]],
+  "got": [["0x00", "0x00"], ["0x04", "0x00"]],
+  "say": "Input {channel} is at {value}.",
+  "label": {"byte": 1, "bits": [6, 4]},
+  "fields": [{"quantity": "input", "unit": "of 1023", "bytes": [1, 2], "bits": [9, 0], "digits": 0}]
+}

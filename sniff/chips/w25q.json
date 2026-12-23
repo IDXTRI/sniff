@@ -1,0 +1,29 @@
+{
+  "id": "w25q",
+  "name": "W25Q128",
+  "what": "memory chip",
+  "source": {"title": "Winbond W25Q128JV data sheet", "revision": "Revision F, 27 March 2018", "url": "https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf", "where": "sections 7.1 and 8.1 to 8.2"},
+  "note": "Flash chips of many makers understand the same commands. Only the ID says which one it is.",
+  "spi": {"modes": [0, 3], "max_hz": 133000000},
+  "talks": "opcodes",
+  "id_command": {"code": "0x9F", "ids": {"EF4018": "Winbond W25Q128", "EF7018": "Winbond W25Q128 (JV-M)"}, "makers": {"EF": "Winbond"}},
+  "commands": {
+    "0x06": {"name": "allow writing", "length": 1, "say": "The controller unlocked the memory for writing."},
+    "0x04": {"name": "forbid writing", "length": 1, "say": "The controller locked the memory again."},
+    "0x05": {"name": "status", "say": "The controller asked if the memory is busy."},
+    "0x35": {"name": "status 2", "say": "The controller read a status byte."},
+    "0x15": {"name": "status 3", "say": "The controller read a status byte."},
+    "0x03": {"name": "read", "address_bytes": 3, "data": "fetched"},
+    "0x0B": {"name": "fast read", "address_bytes": 3, "dummy": 1, "data": "fetched"},
+    "0x02": {"name": "write", "address_bytes": 3, "data": "stored"},
+    "0x20": {"name": "erase 4 KB", "length": 4, "address_bytes": 3, "say": "The controller erased 4 KB."},
+    "0x52": {"name": "erase 32 KB", "length": 4, "address_bytes": 3, "say": "The controller erased 32 KB."},
+    "0xD8": {"name": "erase 64 KB", "length": 4, "address_bytes": 3, "say": "The controller erased 64 KB."},
+    "0xC7": {"name": "erase everything", "length": 1, "say": "The controller erased the whole memory."},
+    "0x60": {"name": "erase everything", "length": 1, "say": "The controller erased the whole memory."},
+    "0x90": {"name": "maker and chip", "say": "The controller asked who made the memory."},
+    "0x9F": {"name": "ID", "say": "The controller asked the memory for its ID."},
+    "0xAB": {"name": "wake up", "say": "The controller woke the memory up."},
+    "0xB9": {"name": "sleep", "length": 1, "say": "The controller put the memory to sleep."}
+  }
+}

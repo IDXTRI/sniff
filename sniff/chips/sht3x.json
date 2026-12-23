@@ -1,0 +1,40 @@
+{
+  "id": "sht3x",
+  "name": "SHT3x",
+  "what": "temperature and humidity sensor",
+  "source": {"title": "Sensirion SHT3x-DIS data sheet", "revision": "Version 0.93, May 2015", "url": "https://cdn-shop.adafruit.com/product-files/2857/Sensirion_Humidity_SHT3x_Datasheet_digital-767294.pdf", "where": "sections 4.3 to 4.13, checksum in Table 19"},
+  "i2c": {"addresses": ["0x44-0x45"], "max_hz": 1000000},
+  "talks": "commands",
+  "code_length": 2,
+  "commands": {
+    "0x2C06": {"name": "measure once, best precision", "answer": "climate"},
+    "0x2C0D": {"name": "measure once, medium precision", "answer": "climate"},
+    "0x2C10": {"name": "measure once, low precision", "answer": "climate"},
+    "0x2400": {"name": "measure once, best precision", "answer": "climate"},
+    "0x240B": {"name": "measure once, medium precision", "answer": "climate"},
+    "0x2416": {"name": "measure once, low precision", "answer": "climate"},
+    "0x2130": {"name": "measure every second", "answer": "climate"},
+    "0xE000": {"name": "hand over the latest measurement", "answer": "climate"},
+    "0x3093": {"name": "stop measuring"},
+    "0x30A2": {"name": "restart"},
+    "0x306D": {"name": "heater on"},
+    "0x3066": {"name": "heater off"},
+    "0xF32D": {"name": "report status", "answer": "status"},
+    "0x3041": {"name": "clear status"}
+  },
+  "answers": {
+    "climate": {
+      "length": 6,
+      "checks": [{"kind": "crc8", "polynomial": "0x31", "start": "0xFF", "over": [0, 2], "at": 2}, {"kind": "crc8", "polynomial": "0x31", "start": "0xFF", "over": [3, 2], "at": 5}],
+      "say": "It is {temperature} with {humidity} humidity.",
+      "fields": [
+        {"quantity": "temperature", "unit": "°C", "bytes": [0, 2], "scale": 0.0026703288, "offset": -45, "digits": 2, "range": [-45, 130]},
+        {"quantity": "humidity", "unit": "%", "bytes": [3, 2], "scale": 0.0015259022, "digits": 1, "range": [0, 100]}]
+    },
+    "status": {
+      "length": 3,
+      "checks": [{"kind": "crc8", "polynomial": "0x31", "start": "0xFF", "over": [0, 2], "at": 2}],
+      "say": "It reported its status.", "fields": []
+    }
+  }
+}

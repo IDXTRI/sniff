@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sniff-signals"
+version = "0.1.0"
+description = "Works out what the chips in a gadget say to each other, and explains it in plain words."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+# GPL-3.0-or-later. Only run as a separate program by bench/compare_sigrok.py, never shipped.
+compare = ["pysigrok==0.4.2", "pysigrok-libsigrokdecode==0.0.2"]
+
+[project.scripts]
+sniff = "sniff.cli:main"
+
+[tool.setuptools]
+packages = ["sniff", "sniff.sim"]
+
+[tool.setuptools.package-data]
+sniff = ["chips/*.json", "web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

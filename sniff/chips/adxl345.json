@@ -1,0 +1,93 @@
+{
+  "id": "adxl345",
+  "name": "ADXL345",
+  "what": "motion sensor",
+  "source": {
+    "title": "Analog Devices ADXL345 data sheet",
+    "revision": "Rev. 0",
+    "url": "https://cdn.sparkfun.com/assets/9/1/8/9/9/ADXL345.pdf",
+    "where": "Table 1, register map on page 14, DATA_FORMAT on page 17"
+  },
+  "i2c": {"addresses": ["0x53", "0x1D"], "max_hz": 400000},
+  "spi": {"modes": [3], "read_bit": 7, "multi_bit": 6, "max_hz": 5000000},
+  "talks": "registers",
+  "registers": {
+    "0x00": {"name": "chip number", "access": "r", "id": "0xE5"},
+    "0x1D": {"name": "tap strength", "access": "rw"},
+    "0x1E-0x20": {"name": "zero correction", "access": "rw"},
+    "0x21-0x2A": {"name": "tap, movement and fall limits", "access": "rw"},
+    "0x2B": {"name": "tap status", "access": "r"},
+    "0x2C": {"name": "rate", "access": "rw", "zero": "0xE0"},
+    "0x2D": {"name": "power", "access": "rw", "zero": "0xC0", "say": "The controller told it to {value}.", "bits": [3, 3], "map": {"0": "stand by", "1": "start measuring"}},
+    "0x2E-0x2F": {"name": "alarm pins", "access": "rw"},
+    "0x30": {"name": "alarm status", "access": "r"},
+    "0x31": {
+      "name": "range",
+      "access": "rw",
+      "zero": "0x10",
+      "say": "The controller set the range to {value}.",
+      "bits": [1, 0],
+      "map": {"0": "±2 g", "1": "±4 g", "2": "±8 g", "3": "±16 g"}
+    },
+    "0x32-0x37": {"name": "acceleration", "access": "r"},
+    "0x38": {"name": "queue", "access": "rw"},
+    "0x39": {"name": "queue status", "access": "r"}
+  },
+  "readings": [
+    {
+      "at": "0x32",
+      "length": 6,
+      "say": "It feels {acceleration x}, {acceleration y} and {acceleration z} along its three axes.",
+      "fields": [
+        {
+          "quantity": "acceleration x",
+          "unit": "g",
+          "bytes": [0, 2],
+          "order": "little",
+          "signed": true,
+          "digits": 3,
+          "range": [-17, 17],
+          "scale_from": {
+            "register": "0x31",
+            "bits": [3, 0],
+            "map": {"0": 0.0039, "1": 0.0078, "2": 0.0156, "3": 0.0312, "8": 0.0039, "9": 0.0039, "10": 0.0039, "11": 0.0039},
+            "default": "0",
+            "assume": "the power-on range of ±2 g"
+          }
+        },
+        {
+          "quantity": "acceleration y",
+          "unit": "g",
+          "bytes": [2, 2],
+          "order": "little",
+          "signed": true,
+          "digits": 3,
+          "range": [-17, 17],
+          "scale_from": {
+            "register": "0x31",
+            "bits": [3, 0],
+            "map": {"0": 0.0039, "1": 0.0078, "2": 0.0156, "3": 0.0312, "8": 0.0039, "9": 0.0039, "10": 0.0039, "11": 0.0039},
+            "default": "0",
+            "assume": "the power-on range of ±2 g"
+          }
+        },
+        {
+          "quantity": "acceleration z",
+          "unit": "g",
+          "bytes": [4, 2],
+          "order": "little",
+          "signed": true,
+          "digits": 3,
+          "range": [-17, 17],
+          "scale_from": {
+            "register": "0x31",
+            "bits": [3, 0],
+            "map": {"0": 0.0039, "1": 0.0078, "2": 0.0156, "3": 0.0312, "8": 0.0039, "9": 0.0039, "10": 0.0039, "11": 0.0039},
+            "default": "0",
+            "assume": "the power-on range of ±2 g"
+          }
+        }
+      ]
+    }
+  ]
+}

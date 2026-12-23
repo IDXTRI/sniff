@@ -1,0 +1,21 @@
+{
+  "id": "tmp102",
+  "name": "TMP102",
+  "what": "temperature sensor",
+  "source": {"title": "TI TMP102 data sheet, SBOS397I", "revision": "revised June 2024", "url": "https://www.ti.com/lit/ds/symlink/tmp102.pdf", "where": "temperature register and 12-bit format tables"},
+  "note": "Only the normal 12-bit format is described, not the extended 13-bit one.",
+  "i2c": {"addresses": ["0x48-0x4B"], "max_hz": 400000},
+  "talks": "registers",
+  "wide": true,
+  "registers": {
+    "0x00": {"name": "temperature", "length": 2, "access": "r", "zero": "0x000F"},
+    "0x01": {"name": "settings", "length": 2, "access": "rw", "zero": "0x000F"},
+    "0x02": {"name": "lower alarm limit", "length": 2, "access": "rw", "zero": "0x000F"},
+    "0x03": {"name": "upper alarm limit", "length": 2, "access": "rw", "zero": "0x000F"}
+  },
+  "power_on_register": "0x00",
+  "readings": [
+    {"at": "0x00", "length": 2, "say": "It is {temperature}.", "fields": [
+      {"quantity": "temperature", "unit": "°C", "bits": [15, 4], "signed": true, "scale": 0.0625, "digits": 4, "range": [-55, 128]}]}
+  ]
+}
