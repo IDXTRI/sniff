@@ -8,6 +8,7 @@ that is broken counts against it. The sentences come from the same pass.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from math import log2
@@ -439,6 +440,7 @@ def _tell_reading(trial: Trial, spec: dict, text: str, raw: bytes, memory: Memor
             if assumed and assumed not in assumptions:
                 assumptions.append(assumed)
             readings.append(reading)
+        trial.good("message length", 1.5, ("block", spec.get("at", ""), len(raw)))
     except ValueError as problem:
         trial.bad(str(problem))
         return False
@@ -1104,6 +1106,16 @@ def _plain(message: Message, before: Message | None) -> Sentence:
 def _plain_serial(talker: Talker, messages: list[Message]) -> None:
     data = bytes(b.value for m in messages for b in m.data if b.sure)
     letters = sum(32 <= b < 127 or b in (9, 10, 13) for b in data) / max(len(data), 1)
+    lines = ["".join(chr(b.value) if b.sure and 32 <= b.value < 127 else "�" for b in m.data).strip() for m in messages]
+    if any(re.match(r"\$G[A-Z]{4},", line) for line in lines):
+        gps = library()["gps"]
+        talker.chip, talker.name, talker.what, talker.level = "gps", gps["name"], gps["what"], "guess"
+        talker.why = "The lines begin like GPS messages, but no check number at their end is right."
+        for message, line in zip(messages, lines):
+            if line:
+                talker.sentences.append(Sentence("A damaged GPS line. SNIFF does not translate it.", "unknown", message.start, message.end,
+                                                 "Its check number does not fit its text.", raw=message.values.hex(" ")))
+        return
     if len(data) >= 6 and letters > 0.9:
         talker.chip, talker.name, talker.what = "text", "Plain text", "a program writing words"
         talker.level = "known" if letters > 0.97 and len(data) >= 12 else "likely"
@@ -1111,7 +1123,7 @@ def _plain_serial(talker: Talker, messages: list[Message]) -> None:
         for message in messages:
             text = "".join(chr(b.value) if b.sure and 32 <= b.value < 127 else "" if b.sure else "�" for b in message.data).strip()
             if text:
-                level = "guess" if "�" in text else talker.level
+                level = "guess" if "�" in text or message.damage else talker.level
                 why = message.damage[:1].upper() + message.damage[1:] + "." if message.damage else ""
                 if message.cut:
                     text, why = "…" + text, (why + " The recording starts inside this line.").strip()

@@ -376,6 +376,25 @@ def _aligned(channel: Channel, raw: Channel, serial: Serial, total: int) -> tupl
             if at + frame > total + 0.3 * serial.bit:
                 break
         row, fine = look(at)
+        if not fine and starts and not rested:
+            # The place may have been lost long before this error. If another way to cut the text into
+            # characters begins further back and reads past this point, that one is right.
+            back = max(len(starts) - 16, 0)
+            for k in range(int(np.searchsorted(falls, starts[back])), i):
+                if falls[k] in starts[back:]:
+                    continue
+                length = run_length(k, 24)
+                if falls[k] + (length - 2.5) * frame > at:
+                    while starts and starts[-1] > falls[k] - 0.6 * frame:
+                        starts.pop(), rows.pop(), sure.pop()
+                    if starts:
+                        sure[-1] = False
+                    i = k
+                    break
+            else:
+                k = i
+            if k != i or falls[i] != at:
+                continue
         starts.append(at), rows.append(row), sure.append(fine)
         if not fine:
             lost = True

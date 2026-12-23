@@ -25,8 +25,10 @@
       "map": {"0": "sleep", "1": "measure once", "2": "measure once", "3": "keep measuring"}
     },
     "0xF5": {"name": "filter and pause", "access": "rw"},
-    "0xF7-0xF9": {"name": "raw pressure", "access": "r"},
-    "0xFA-0xFC": {"name": "raw temperature", "access": "r"}
+    "0xF7-0xF8": {"name": "raw pressure", "access": "r"},
+    "0xF9": {"name": "raw pressure, last bits", "access": "r", "zero": "0x0F"},
+    "0xFA-0xFB": {"name": "raw temperature", "access": "r"},
+    "0xFC": {"name": "raw temperature, last bits", "access": "r", "zero": "0x0F"}
   },
   "readings": [
     {

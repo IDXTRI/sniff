@@ -35,6 +35,7 @@ class Found:
     serial: Serial | None = None
     shift: int = 0
     messages: list[Message] = field(default_factory=list)
+    per_bit: float = 0.0
     level: str = "known"
     remarks: list[str] = field(default_factory=list)
 
@@ -81,6 +82,13 @@ def survey(recording: Recording) -> Survey:
     taken = {w for f in chosen for w in f.wires.values()}
     chosen.sort(key=lambda f: f.messages[0].start)
     idle = [_describe_idle(recording, i, steady.get(i)) for i in range(len(recording.channels)) if i not in taken]
+    ignored = [i for i in active if i not in taken and i not in steady and len(recording.channels[i].edges) >= 12]
+    for found in chosen:
+        # Looking too rarely at a fast wire makes a slow one appear that does not exist.
+        if found.per_bit < 4 and (found.language == "uart" or found.score < 0.9):
+            found.level = "guess"
+            found.remarks.append("The recording is so slow that this may be the shadow of a faster signal." +
+                                 (" Other busy wires remain unexplained, which points the same way." if ignored else ""))
     if not chosen and active:
         remarks += _why_nothing(recording, active, steady)
     return Survey(chosen, idle, remarks)
@@ -177,6 +185,7 @@ def _all_spi(view: list[Channel], wires: list[int], total: int, half: int) -> li
                 continue
             votes = sum((1 if on_even else -1) * used for _, on_even, used in lines.values())
             even = votes > 0
+            against = any(v[1] != even for v in lines.values())
             lines = {w: v for w, v in lines.items() if v[1] == even}
             late = even == even_is_first
             keep = sorted(lines, key=lambda w: -lines[w][0] * min(lines[w][2], 40))[:2]
@@ -188,7 +197,7 @@ def _all_spi(view: list[Channel], wires: list[int], total: int, half: int) -> li
             for name, wire in zip(("data a", "data b"), sorted(keep)):
                 names[name] = wire
             weight = min(covered / 2, evidence * 4) * (1.0 if cs is not None else 0.35) * 2
-            best.append(Found("spi", names, 0.5 * fit + 0.5 * quality, weight, half, mode=idle_level * 2 + late))
+            best.append(Found("spi", names, (0.5 * fit + 0.5 * quality) * (0.95 if against else 1), weight, half, mode=idle_level * 2 + late))
     return best
 
 
@@ -334,6 +343,7 @@ def _finish(found: Found, recording: Recording) -> None:
     per_bit = recording.rate / found.speed
     if per_bit < 4:
         found.remarks.append(f"Only {per_bit:.1f} samples per bit. Record at least {_nice(found.speed * 8)} to be sure.")
+    found.per_bit = per_bit
     found.level = "known" if found.score > 0.9 and found.weight >= 60 else "likely" if found.score > 0.75 else "guess"
 
 

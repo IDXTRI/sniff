@@ -126,7 +126,13 @@ def sweep() -> list[Case]:
     return cases
 
 
-SETS = {"tuning": tuning, "test": test, "strangers": strangers, "too-slow": too_slow, "sweep": sweep}
+def fresh() -> list[Case]:
+    """Made after the first run of the test set had shown some faults. Same kinds of recordings, new random numbers."""
+    return _cases("fresh", TEST_CHIPS, TEST_FLAWS, 2, 200000) + _cases("fresh-strangers", TEST_STRANGERS, ("clean", "noise"), 3, 205000) + \
+        _cases("fresh-too-slow", TEST_CHIPS, ("hopeless rate",), 2, 207000)
+
+
+SETS = {"tuning": tuning, "fresh": fresh, "test": test, "strangers": strangers, "too-slow": too_slow, "sweep": sweep}
 
 
 def _flaws(flaw: str, rng: np.random.Generator) -> Flaws:

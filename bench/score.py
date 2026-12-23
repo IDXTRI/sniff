@@ -77,7 +77,7 @@ def judge_bytes(entry: dict, bus) -> tuple[int, int, int]:
             continue
         m = near[0]
         if entry["language"] == "i2c":
-            got = [((m.address or 0) << 1 | bool(m.read), "damage" not in m.damage and "address" not in m.damage)] + [(b.value, b.sure) for b in m.data]
+            got = [((m.address or 0) << 1 | bool(m.read), not m.damage)] + [(b.value, b.sure) for b in m.data]
         else:
             sent, back = m.data, m.back or []
             if "mosi" in bus.wires and "miso" not in bus.wires and said["mosi"] is None or "data a" in bus.wires and said["mosi"] is None:
