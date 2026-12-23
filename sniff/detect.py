@@ -77,12 +77,15 @@ def survey(recording: Recording) -> Survey:
     chosen.sort(key=lambda f: f.messages[0].start)
     idle = [_describe_idle(recording, i, steady.get(i)) for i in range(len(recording.channels)) if i not in taken]
     ignored = [i for i in active if i not in taken and i not in steady and len(recording.channels[i].edges) >= 12]
+    # Looking too rarely at a fast wire makes a slow signal appear that does not exist.
+    shadows = [f for f in chosen if f.per_bit < 4 and f.language == "uart" and ignored]
+    chosen = [f for f in chosen if f not in shadows]
     for found in chosen:
-        # Looking too rarely at a fast wire makes a slow one appear that does not exist.
         if found.per_bit < 4 and (found.language == "uart" or found.score < 0.9):
             found.level = "guess"
-            found.remarks.append("The recording is so slow that this may be the shadow of a faster signal." +
-                                 (" Other busy wires remain unexplained, which points the same way." if ignored else ""))
+            found.remarks.append("The recording is so slow that this may be the shadow of a faster signal.")
+    for found in shadows:
+        idle.append(dict(wire=found.wires["tx"], kind="unknown", text="moves, but the recording is too slow to read it"))
     if not chosen and active:
         remarks += _why_nothing(recording, active, steady)
     return Survey(chosen, idle, remarks)

@@ -1016,7 +1016,7 @@ def judge(messages: list[Message], medium: str, address: int | None = None) -> T
     rivals = [t for t in fitting[1:] if t.chip["id"] != best.chip["id"] and not (best.proven and not t.proven) and t.bits >= best.bits * 0.5]
     faint = [t for t in fitting[1:] if t.chip["id"] != best.chip["id"] and t not in rivals]
     talker.bits, talker.swapped = best.bits, best.swapped
-    kinds = [k for k, v in sorted(best.points.items(), key=lambda p: -p[1]) if v >= 1]
+    kinds = [k for k, v in sorted(best.points.items(), key=lambda p: (p[0] not in ("ID", "checksum"), -p[1])) if v >= 1]
     talker.why = "; ".join(WHY[k] for k in kinds[:3])
     strong = best.bits >= 12 and len(kinds) >= 2
     if best.proven and best.bits >= 12:

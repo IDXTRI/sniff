@@ -91,7 +91,7 @@ def as_dict(report: Report) -> dict:
             long, short = ROLES.get(role, ("data, direction unknown", "DATA"))
             wires[wire] |= dict(role=long, short=short, bus=number, level=bus.wire_levels.get(role, bus.found.level))
     for item in report.survey.idle:
-        wires[item["wire"]] |= dict(role={"beat": "steady beat", "quiet": "quiet", "rare": "rarely moves"}.get(item["kind"], "unknown"),
+        wires[item["wire"]] |= dict(role={"beat": "steady beat", "quiet": "quiet", "rare": "rarely moves"}.get(item["kind"], "busy"),
                                     text=item["text"], level="unknown" if item["kind"] == "unknown" else "known")
     buses = []
     for bus in report.buses:

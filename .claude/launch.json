@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sniff",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "sniff", "page", "--port", "8791", "--no-browser"],
+      "port": 8791
+    }
+  ]
+}

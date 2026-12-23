@@ -44,7 +44,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.19
+   "slowest": 0.14
   },
   "noise": {
    "recordings": 35,
@@ -90,7 +90,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.25
+   "slowest": 0.21
   },
   "all": {
    "recordings": 70,
@@ -136,7 +136,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.25
+   "slowest": 0.21
   }
  },
  "rows": [

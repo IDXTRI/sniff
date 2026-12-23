@@ -44,7 +44,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.39
+   "slowest": 0.35
   },
   "noise": {
    "recordings": 34,
@@ -90,7 +90,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.42
+   "slowest": 1.54
   },
   "jitter": {
    "recordings": 34,
@@ -136,7 +136,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.4
+   "slowest": 0.44
   },
   "slow edges": {
    "recordings": 34,
@@ -182,7 +182,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.6
+   "slowest": 0.38
   },
   "missing samples": {
    "recordings": 34,
@@ -211,15 +211,15 @@
    "wrong": {
     "known": 0,
     "likely": 0,
-    "guess": 14
+    "guess": 12
    },
    "chip_right": {
     "known": 19,
     "likely": 5,
-    "guess": 9
+    "guess": 10
    },
    "chip_wrong": {
-    "known": 1,
+    "known": 0,
     "likely": 0,
     "guess": 0
    },
@@ -228,7 +228,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.45
+   "slowest": 0.51
   },
   "low rate": {
    "recordings": 34,
@@ -274,7 +274,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.25
+   "slowest": 0.27
   },
   "starts in the middle": {
    "recordings": 34,
@@ -320,7 +320,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.33
+   "slowest": 0.54
   },
   "crosstalk": {
    "recordings": 34,
@@ -366,7 +366,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.43
+   "slowest": 0.59
   },
   "clock stretching": {
    "recordings": 22,
@@ -412,7 +412,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.29
+   "slowest": 0.36
   },
   "late wire": {
    "recordings": 34,
@@ -458,7 +458,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.37
+   "slowest": 0.36
   },
   "odd speed": {
    "recordings": 34,
@@ -504,7 +504,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.26
+   "slowest": 0.39
   },
   "unusual serial format": {
    "recordings": 4,
@@ -550,7 +550,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.09
+   "slowest": 0.11
   },
   "two buses": {
    "recordings": 34,
@@ -596,7 +596,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.58
+   "slowest": 0.51
   },
   "everything a little": {
    "recordings": 34,
@@ -642,7 +642,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.58
+   "slowest": 0.29
   },
   "all": {
    "recordings": 434,
@@ -671,15 +671,15 @@
    "wrong": {
     "known": 0,
     "likely": 0,
-    "guess": 41
+    "guess": 39
    },
    "chip_right": {
     "known": 247,
     "likely": 78,
-    "guess": 131
+    "guess": 132
    },
    "chip_wrong": {
-    "known": 1,
+    "known": 0,
     "likely": 0,
     "guess": 8
    },
@@ -688,7 +688,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.6
+   "slowest": 1.54
   }
  },
  "rows": [
@@ -6232,20 +6232,14 @@
    ],
    "events": 0,
    "right": {},
-   "wrong": {
-    "guess": 2
+   "wrong": {},
+   "chip_right": {
+    "guess": 1
    },
-   "chip_right": {},
-   "chip_wrong": {
-    "known": 1
-   },
+   "chip_wrong": {},
    "chip_unknown": 0,
    "setup_wrong": {},
-   "mistakes": [
-    "chip known: Plain text, truth gps (99% of the bytes are letters, digits and signs; 0 bits)",
-    "guess: text $GPGGA,081201.00,4227.3086,S,00948.3647\ufffd,1,09,0.9,582.4,M,-21.3,M,,*50, truth nothing",
-    "guess: text $GPGGA,08120\ufffd00,\ufffd&r:86,S,00948.3647,E,1,08,0.9,488.5,M,-21.3,M,,*58, truth nothing"
-   ]
+   "mistakes": []
   },
   {
    "name": "test/missing samples/pms5003/0",

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SNIFF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 44 40" aria-hidden="true"><path class="mouth" d="M22 20v9M22 29c-2 6-11 7-14 1M22 29c2 6 11 7 14 1"/><path class="nose" d="M22 3c8 0 14 2 14 7.500C36 16 28 22 22 22S8 16 8 10.500C8 5 14 3 22 3z"/><path class="shine" d="M16 7.500c3-1.300 7-1.500 10-.7"/></svg>
+    <span>Sniff</span>
+  </div>
+  <div class="choose">
+    <button class="btn" id="pick" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><span id="picked">Loading</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button>
+    <div class="menu" id="menu" hidden></div>
+  </div>
+  <button class="btn" id="open" hidden>Open a recording</button>
+  <input type="file" id="file" hidden>
+  <button class="btn round" id="light" aria-label="Change between day and evening light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1.500v2M10 16.500v2M1.500 10h2M16.500 10h2M4 4l1.400 1.400M14.600 14.600 16 16M4 16l1.400-1.400M14.600 5.400 16 4"/></svg></button>
+</header>
+
+<main>
+  <section class="scene" aria-label="The signal">
+    <div class="say">
+      <h1 id="title"></h1>
+      <p id="about"></p>
+    </div>
+    <div class="cords" id="cords">
+      <canvas id="canvas" tabindex="0" role="img" aria-label="The wires of the recording. Use the arrow keys to go from sentence to sentence."></canvas>
+      <div class="flags" id="flags"></div>
+    </div>
+    <div class="controls">
+      <button class="btn strong" id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="go" d="M4 2.500v11l9.500-5.500z"/><path class="stop" d="M4 2.500h3v11H4zM9.500 2.500h3v11h-3z"/></svg><span>Play</span></button>
+      <canvas id="map" aria-hidden="true"></canvas>
+      <button class="btn round" id="out" aria-label="Show more of the signal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+      <button class="btn round" id="in" aria-label="Look closer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+    </div>
+  </section>
+
+  <section class="caption" id="caption" aria-live="off">
+    <div class="words">
+      <p class="sentence" id="sentence"></p>
+      <p class="reason" id="reason"></p>
+    </div>
+    <canvas class="picture" id="picture" hidden></canvas>
+  </section>
+
+  <div class="below">
+    <section class="talk" aria-labelledby="talk-title">
+      <h2 id="talk-title">The conversation</h2>
+      <ol id="list"></ol>
+    </section>
+    <section class="facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">How it knows</h2>
+      <div id="facts"></div>
+    </section>
+  </div>
+</main>
+
+<div class="drop" id="drop" hidden><p>Let go to read this recording</p></div>
+<dialog id="ask">
+  <form method="dialog" id="ask-form">
+    <h2 id="ask-title"></h2>
+    <p id="ask-text"></p>
+    <label id="ask-label">Samples per second <input id="ask-rate" inputmode="decimal" autocomplete="off" placeholder="1000000"></label>
+    <div class="row"><button class="btn" value="no" id="ask-no">Close</button><button class="btn strong" value="yes" id="ask-yes">Read it again</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

@@ -44,7 +44,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.57
+   "slowest": 0.33
   },
   "0.2 V": {
    "recordings": 34,
@@ -90,7 +90,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.7
+   "slowest": 0.32
   },
   "0.3 V": {
    "recordings": 34,
@@ -136,7 +136,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.43
+   "slowest": 0.32
   },
   "0.4 V": {
    "recordings": 34,
@@ -182,7 +182,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.52
+   "slowest": 0.39
   },
   "0.5 V": {
    "recordings": 34,
@@ -228,7 +228,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.63
+   "slowest": 0.44
   },
   "0.6 V": {
    "recordings": 34,
@@ -274,7 +274,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.66
+   "slowest": 0.57
   },
   "0.7 V": {
    "recordings": 34,
@@ -320,7 +320,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.5
+   "slowest": 0.47
   },
   "0.8 V": {
    "recordings": 34,
@@ -366,7 +366,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.57
+   "slowest": 0.62
   },
   "1.0 V": {
    "recordings": 34,
@@ -381,7 +381,7 @@
    "direction": 7,
    "direction_wrong": 1,
    "events": 272,
-   "chip_unknown": 5,
+   "chip_unknown": 4,
    "bytes": [
     1526,
     713,
@@ -400,7 +400,7 @@
    "chip_right": {
     "known": 9,
     "likely": 5,
-    "guess": 16
+    "guess": 17
    },
    "chip_wrong": {
     "known": 0,
@@ -427,7 +427,7 @@
    "direction": 71,
    "direction_wrong": 1,
    "events": 2448,
-   "chip_unknown": 6,
+   "chip_unknown": 5,
    "bytes": [
     19546,
     836,
@@ -446,7 +446,7 @@
    "chip_right": {
     "known": 169,
     "likely": 43,
-    "guess": 89
+    "guess": 90
    },
    "chip_wrong": {
     "known": 0,
@@ -458,7 +458,7 @@
     "likely": 0,
     "guess": 1
    },
-   "slowest": 0.7
+   "slowest": 0.62
   }
  },
  "rows": [
@@ -10429,9 +10429,11 @@
    "events": 6,
    "right": {},
    "wrong": {},
-   "chip_right": {},
+   "chip_right": {
+    "guess": 1
+   },
    "chip_wrong": {},
-   "chip_unknown": 1,
+   "chip_unknown": 0,
    "setup_wrong": {},
    "mistakes": []
   },

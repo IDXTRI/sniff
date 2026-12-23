@@ -44,7 +44,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.26
+   "slowest": 0.22
   },
   "noise": {
    "recordings": 55,
@@ -90,7 +90,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.32
+   "slowest": 0.26
   },
   "jitter": {
    "recordings": 34,
@@ -136,7 +136,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.54
+   "slowest": 0.44
   },
   "slow edges": {
    "recordings": 34,
@@ -182,7 +182,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.65
+   "slowest": 0.43
   },
   "missing samples": {
    "recordings": 34,
@@ -209,17 +209,17 @@
     "guess": 39
    },
    "wrong": {
-    "known": 2,
+    "known": 0,
     "likely": 0,
     "guess": 0
    },
    "chip_right": {
     "known": 16,
     "likely": 8,
-    "guess": 8
+    "guess": 9
    },
    "chip_wrong": {
-    "known": 1,
+    "known": 0,
     "likely": 0,
     "guess": 0
    },
@@ -228,7 +228,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.52
+   "slowest": 0.78
   },
   "low rate": {
    "recordings": 34,
@@ -274,7 +274,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.28
+   "slowest": 0.25
   },
   "starts in the middle": {
    "recordings": 34,
@@ -320,29 +320,29 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.22
+   "slowest": 0.32
   },
   "crosstalk": {
    "recordings": 34,
    "buses": 34,
-   "setup": 33,
+   "setup": 34,
    "language": 34,
-   "wires": 33,
+   "wires": 34,
    "speed": 34,
-   "invented": 1,
+   "invented": 0,
    "baseline": 11,
    "spi": 8,
-   "direction": 7,
+   "direction": 8,
    "direction_wrong": 0,
    "events": 272,
-   "chip_unknown": 1,
+   "chip_unknown": 0,
    "bytes": [
-    2206,
-    42,
-    41
+    2288,
+    1,
+    0
    ],
    "right": {
-    "known": 184,
+    "known": 199,
     "likely": 36,
     "guess": 34
    },
@@ -352,7 +352,7 @@
     "guess": 0
    },
    "chip_right": {
-    "known": 19,
+    "known": 20,
     "likely": 5,
     "guess": 8
    },
@@ -362,11 +362,11 @@
     "guess": 1
    },
    "setup_wrong": {
-    "known": 1,
+    "known": 0,
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.6
+   "slowest": 0.38
   },
   "clock stretching": {
    "recordings": 22,
@@ -458,7 +458,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.54
+   "slowest": 0.48
   },
   "odd speed": {
    "recordings": 34,
@@ -504,7 +504,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 1.1
+   "slowest": 0.35
   },
   "unusual serial format": {
    "recordings": 4,
@@ -550,7 +550,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.1
+   "slowest": 0.09
   },
   "two buses": {
    "recordings": 34,
@@ -596,7 +596,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.53
+   "slowest": 0.42
   },
   "everything a little": {
    "recordings": 34,
@@ -642,7 +642,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.26
+   "slowest": 0.27
   },
   "hopeless rate": {
    "recordings": 34,
@@ -688,53 +688,53 @@
     "likely": 2,
     "guess": 2
    },
-   "slowest": 0.06
+   "slowest": 0.08
   },
   "all": {
    "recordings": 510,
    "buses": 544,
-   "setup": 508,
+   "setup": 509,
    "language": 510,
-   "wires": 508,
+   "wires": 509,
    "speed": 509,
-   "invented": 1,
+   "invented": 0,
    "baseline": 210,
    "spi": 105,
-   "direction": 103,
+   "direction": 104,
    "direction_wrong": 1,
    "events": 3797,
-   "chip_unknown": 78,
+   "chip_unknown": 77,
    "bytes": [
-    30936,
-    2488,
-    43
+    31018,
+    2447,
+    2
    ],
    "right": {
-    "known": 2292,
+    "known": 2307,
     "likely": 432,
     "guess": 639
    },
    "wrong": {
-    "known": 2,
+    "known": 0,
     "likely": 0,
     "guess": 38
    },
    "chip_right": {
-    "known": 243,
+    "known": 244,
     "likely": 77,
-    "guess": 133
+    "guess": 134
    },
    "chip_wrong": {
-    "known": 1,
+    "known": 0,
     "likely": 0,
     "guess": 12
    },
    "setup_wrong": {
-    "known": 1,
+    "known": 0,
     "likely": 2,
     "guess": 2
    },
-   "slowest": 1.1
+   "slowest": 0.78
   }
  },
  "rows": [
@@ -6229,20 +6229,14 @@
    ],
    "events": 3,
    "right": {},
-   "wrong": {
-    "known": 2
+   "wrong": {},
+   "chip_right": {
+    "guess": 1
    },
-   "chip_right": {},
-   "chip_wrong": {
-    "known": 1
-   },
+   "chip_wrong": {},
    "chip_unknown": 0,
    "setup_wrong": {},
-   "mistakes": [
-    "chip known: Plain text, truth gps (99% of the bytes are letters, digits and signs; 0 bits)",
-    "known: text $GPGGA,081238.00,1647.5811,S,06611.1175,W,1,12,0.9,896.7,M,-21.3,M,,*4F, truth nothing",
-    "known: text $GPGGA,081239.00,1647.5811,S,06611.1175,W,1,12,0.9,601.3,M,-21.3,M,,*4, truth nothing"
-   ]
+   "mistakes": []
   },
   {
    "name": "fresh/missing samples/gps/1",
@@ -9481,33 +9475,32 @@
    "noise": null,
    "per_bit": 16.931290999999998,
    "buses": 1,
-   "setup": 0,
+   "setup": 1,
    "language": 1,
-   "wires": 0,
+   "wires": 1,
    "speed": 1,
-   "invented": 1,
+   "invented": 0,
    "baseline": 0,
-   "direction": 0,
+   "direction": 1,
    "direction_wrong": 0,
    "spi": 1,
    "bytes": [
+    82,
     0,
-    41,
-    41
+    0
    ],
    "events": 15,
-   "right": {},
+   "right": {
+    "known": 15
+   },
    "wrong": {},
-   "chip_right": {},
-   "chip_wrong": {},
-   "chip_unknown": 1,
-   "setup_wrong": {
+   "chip_right": {
     "known": 1
    },
-   "mistakes": [
-    "setup known: spi {'clk': 4, 'cs': 1, 'data a': 5} 998322 3 , truth spi {'cs': 1, 'mosi': 3, 'clk': 4, 'miso': 5} 1000000 3 None",
-    "invented uart on {'tx': 3} (guess)"
-   ]
+   "chip_wrong": {},
+   "chip_unknown": 0,
+   "setup_wrong": {},
+   "mistakes": []
   },
   {
    "name": "fresh/crosstalk/bmp280 spi/0",
