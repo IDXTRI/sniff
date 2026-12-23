@@ -361,7 +361,7 @@ def _finish(found: Found, recording: Recording) -> None:
         found.messages = i2c_messages(clean[scl], shifted(clean[sda], found.shift), shifted(raw[sda], found.shift), total)
         found.speed = recording.rate / i2c_period(i2c_marks(clean[scl], clean[sda], total))
         if found.shift:
-            found.remarks.append("One of the two wires arrives a little late. SNIFF moved it back.")
+            found.remarks.append("The two wires fit better when one is moved a little in time, so SNIFF did that. One of them may arrive late.")
     elif found.language == "spi":
         clk, cs = clean[found.wires["clk"]], found.wires.get("cs")
         gaps = np.diff(clk.edges)

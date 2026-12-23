@@ -20,7 +20,7 @@ from .readers import Limits
 FILES = {"/": ("index.html", "text/html; charset=utf-8"), "/style.css": ("style.css", "text/css; charset=utf-8"),
          "/app.js": ("app.js", "text/javascript; charset=utf-8")}
 FILES |= {f"/fonts/{name}.woff2": (f"fonts/{name}.woff2", "font/woff2") for name in ("bricolage", "atkinson", "atkinson-mono")}
-POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 SECONDS = 60
 
 

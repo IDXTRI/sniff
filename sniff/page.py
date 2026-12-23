@@ -69,7 +69,7 @@ def single_file(recordings: list[dict]) -> str:
     def allow(text: str) -> str:
         return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode()).digest()).decode() + "'"
 
-    policy = f"default-src 'none'; script-src {allow(code)}; style-src {allow(style)}; font-src data:; base-uri 'none'; form-action 'none'"
+    policy = f"default-src 'none'; script-src {allow(code)}; style-src {allow(style)}; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"
     head = f'<meta http-equiv="Content-Security-Policy" content="{policy}">\n<style>{style}</style>'
     page = page.replace('<link rel="stylesheet" href="style.css">', head)
     body = f'<script type="application/json" id="recordings">{script_json(recordings)}</script>\n<script>{code}</script>'
