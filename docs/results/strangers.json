@@ -90,7 +90,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.21
+   "slowest": 0.16
   },
   "all": {
    "recordings": 70,
@@ -136,7 +136,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.21
+   "slowest": 0.16
   }
  },
  "rows": [

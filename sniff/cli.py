@@ -93,7 +93,7 @@ def _demo(options) -> int:
         return 0
     if options.out and options.out.suffix == ".html":
         chosen = [d for d in demos.DEMOS if options.name in (None, d.id)]
-        pages = [payload(analyze(demos.recording(d.id)), d.title, d.about, simulated=True) for d in chosen]
+        pages = [payload(analyze(demos.recording(d.id)), d.title, d.about, simulated=True, id=d.id) for d in chosen]
         options.out.write_text(single_file(pages), encoding="utf8", newline="\n")
     elif options.name and options.out:
         if options.out.suffix not in FORMATS:

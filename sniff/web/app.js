@@ -42,10 +42,11 @@ function headline(data) {
   return `SNIFF hears ${named[0].level === "guess" ? "what may be " : ""}${article(named[0].what.replace(/^an? /i, ""))}`;
 }
 
-function show(data) {
+function show(data, sentence = -1) {
   rec = data;
   stop();
   active = over = spoken = -1;
+  cam = goal = null;
   $("picked").textContent = data.title;
   document.title = `${data.title} in SNIFF`;
   $("title").textContent = headline(data);
@@ -57,7 +58,9 @@ function show(data) {
   facts();
   resize();
   $("play").disabled = !data.sentences.length;
-  if (data.sentences.length && !calm.matches) {
+  if (data.sentences[sentence]) {
+    choose(sentence);
+  } else if (data.sentences.length && !calm.matches) {
     cam = null;
     play(true);
   } else {
@@ -576,14 +579,14 @@ function tell(title, text, needsRate) {
   $("ask").returnValue = "";
   $("ask").showModal();
 }
-async function fetchRecording(url, options) {
+async function fetchRecording(url, options, sentence) {
   document.body.setAttribute("aria-busy", "true");
   const before = $("picked").textContent;
   $("picked").textContent = "Reading…";
   try {
     const answer = await fetch(url, options), data = await answer.json();
     if (data.problem) { $("picked").textContent = before; return data; }
-    show(prepare(data));
+    show(prepare(data), sentence);
   } catch {
     $("picked").textContent = before;
     return { problem: "SNIFF does not answer. Is it still running in the terminal?" };
@@ -601,11 +604,12 @@ $("ask").addEventListener("close", () => { if ($("ask").returnValue === "yes" &&
 async function begin() {
   setLight("day");
   await document.fonts.ready;
+  const [wanted, number] = location.hash.slice(1).split("/"), sentence = number ? Number(number) - 1 : -1; // page.html#weather/6
   const inside = $("recordings");
   if (inside) { // one single file, no server
     const all = JSON.parse(inside.textContent).map(prepare);
-    if (all.length > 1) fillMenu(all, show); else { pick.disabled = true; pick.querySelector("svg").remove(); }
-    show(all[0]);
+    if (all.length > 1) fillMenu(all, (d) => show(d)); else { pick.disabled = true; pick.querySelector("svg").remove(); }
+    show(all.find((d) => wanted && d.id === wanted) || all[0], sentence);
     return;
   }
   $("open").hidden = false;
@@ -615,9 +619,9 @@ async function begin() {
   addEventListener("dragleave", (e) => { if (!e.relatedTarget) $("drop").hidden = true; });
   addEventListener("drop", (e) => { e.preventDefault(); $("drop").hidden = true; if (e.dataTransfer.files[0]) send(e.dataTransfer.files[0]); });
   const demos = await (await fetch("/api/demos")).json();
-  const load = async (d) => { const p = await fetchRecording("/api/demo/" + d.id); if (p) tell("This did not work", p.problem); };
-  fillMenu(demos, load);
+  const load = async (d, i) => { const p = await fetchRecording("/api/demo/" + d.id, undefined, i); if (p) tell("This did not work", p.problem); };
+  fillMenu(demos, (d) => load(d));
   const opened = await fetch("/api/opened");
-  if (opened.status === 200) show(prepare(await opened.json())); else await load(demos[0]);
+  if (opened.status === 200) show(prepare(await opened.json())); else await load(demos.find((d) => d.id === wanted) || demos[0], sentence);
 }
 begin();

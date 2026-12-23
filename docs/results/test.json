@@ -44,7 +44,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.35
+   "slowest": 0.24
   },
   "noise": {
    "recordings": 34,
@@ -90,7 +90,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 1.54
+   "slowest": 0.26
   },
   "jitter": {
    "recordings": 34,
@@ -136,7 +136,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.44
+   "slowest": 0.24
   },
   "slow edges": {
    "recordings": 34,
@@ -182,7 +182,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.38
+   "slowest": 0.25
   },
   "missing samples": {
    "recordings": 34,
@@ -228,7 +228,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.51
+   "slowest": 0.32
   },
   "low rate": {
    "recordings": 34,
@@ -274,7 +274,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.27
+   "slowest": 0.13
   },
   "starts in the middle": {
    "recordings": 34,
@@ -320,7 +320,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.54
+   "slowest": 0.17
   },
   "crosstalk": {
    "recordings": 34,
@@ -366,7 +366,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.59
+   "slowest": 0.31
   },
   "clock stretching": {
    "recordings": 22,
@@ -412,7 +412,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.36
+   "slowest": 0.26
   },
   "late wire": {
    "recordings": 34,
@@ -458,7 +458,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.36
+   "slowest": 0.3
   },
   "odd speed": {
    "recordings": 34,
@@ -504,7 +504,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.39
+   "slowest": 0.26
   },
   "unusual serial format": {
    "recordings": 4,
@@ -550,7 +550,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.11
+   "slowest": 0.07
   },
   "two buses": {
    "recordings": 34,
@@ -596,7 +596,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.51
+   "slowest": 0.4
   },
   "everything a little": {
    "recordings": 34,
@@ -642,7 +642,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.29
+   "slowest": 0.22
   },
   "all": {
    "recordings": 434,
@@ -688,7 +688,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 1.54
+   "slowest": 0.4
   }
  },
  "rows": [

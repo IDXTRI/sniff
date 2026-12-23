@@ -413,7 +413,7 @@ def _describe_idle(recording: Recording, wire: int, wave: dict | None) -> dict:
     if len(channel.edges) == 0:
         return dict(wire=wire, kind="quiet", text=f"never moves, always {'high' if channel.initial else 'low'}")
     if len(channel.edges) < 12:
-        return dict(wire=wire, kind="rare", text=f"changes only {len(channel.edges)} times. Perhaps a button or an alarm wire.")
+        return dict(wire=wire, kind="rare", text=f"rarely moves (changes: {len(channel.edges)}). Perhaps a button or an alarm wire.")
     return dict(wire=wire, kind="unknown", text="busy, but SNIFF does not know what it says")
 
 

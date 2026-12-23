@@ -85,4 +85,4 @@ A small ESP32 can do the recording later. What it can and cannot do:
 - **Only low-voltage devices running from a battery.** Never open, probe or connect anything that is plugged into the wall.
 - **Slow signals only.** See `firmware/README.md` for the numbers.
 
-The firmware in this repository has been compiled and tested on a PC only. **It has never run on a real board.**
+The recording loop and the file writing were compiled and tested on a PC. The part that touches the hardware was not. **The firmware has never run on a real board.**

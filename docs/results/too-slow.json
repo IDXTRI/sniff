@@ -9,9 +9,9 @@
    "speed": 0,
    "invented": 0,
    "baseline": 0,
-   "spi": 1,
+   "spi": 0,
    "direction": 0,
-   "direction_wrong": 1,
+   "direction_wrong": 0,
    "events": 272,
    "chip_unknown": 34,
    "bytes": [
@@ -42,9 +42,9 @@
    "setup_wrong": {
     "known": 0,
     "likely": 0,
-    "guess": 4
+    "guess": 1
    },
-   "slowest": 0.09
+   "slowest": 0.07
   },
   "all": {
    "recordings": 34,
@@ -55,9 +55,9 @@
    "speed": 0,
    "invented": 0,
    "baseline": 0,
-   "spi": 1,
+   "spi": 0,
    "direction": 0,
-   "direction_wrong": 1,
+   "direction_wrong": 0,
    "events": 272,
    "chip_unknown": 34,
    "bytes": [
@@ -88,9 +88,9 @@
    "setup_wrong": {
     "known": 0,
     "likely": 0,
-    "guess": 4
+    "guess": 1
    },
-   "slowest": 0.09
+   "slowest": 0.07
   }
  },
  "rows": [
@@ -236,12 +236,8 @@
    "chip_right": {},
    "chip_wrong": {},
    "chip_unknown": 1,
-   "setup_wrong": {
-    "guess": 1
-   },
-   "mistakes": [
-    "setup guess: uart {'tx': 2} 37455 None 8O1, truth i2c {'sda': 1, 'scl': 2} 100000 None None"
-   ]
+   "setup_wrong": {},
+   "mistakes": []
   },
   {
    "name": "too-slow/hopeless rate/aht20/1",
@@ -327,12 +323,8 @@
    "chip_right": {},
    "chip_wrong": {},
    "chip_unknown": 1,
-   "setup_wrong": {
-    "guess": 1
-   },
-   "mistakes": [
-    "setup guess: uart {'tx': 0} 35135 None 8N1, truth i2c {'sda': 0, 'scl': 2} 100000 None None"
-   ]
+   "setup_wrong": {},
+   "mistakes": []
   },
   {
    "name": "too-slow/hopeless rate/lis3dh/0",
@@ -931,8 +923,8 @@
    "invented": 0,
    "baseline": 0,
    "direction": 0,
-   "direction_wrong": 1,
-   "spi": 1,
+   "direction_wrong": 0,
+   "spi": 0,
    "bytes": [
     0,
     114,
@@ -944,12 +936,8 @@
    "chip_right": {},
    "chip_wrong": {},
    "chip_unknown": 1,
-   "setup_wrong": {
-    "guess": 1
-   },
-   "mistakes": [
-    "setup guess: uart {'tx': 2} 373410 None 8N1, truth spi {'cs': 0, 'miso': 1, 'mosi': 2, 'clk': 3} 500000 0 None"
-   ]
+   "setup_wrong": {},
+   "mistakes": []
   },
   {
    "name": "too-slow/hopeless rate/bmp280 spi/1",

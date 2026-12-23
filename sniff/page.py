@@ -16,7 +16,7 @@ MOST_BYTES = 64  # shown under the pulses of one sentence
 MOST_EDGES = 300_000  # drawn on the page
 
 
-def payload(report: Report, title: str, about: str = "", simulated: bool = False) -> dict:
+def payload(report: Report, title: str, about: str = "", simulated: bool = False, id: str = "") -> dict:
     """Everything the page draws. Names from a file go in as plain data and are only ever shown as text."""
     data = as_dict(report)
     recording = report.recording
@@ -26,7 +26,7 @@ def payload(report: Report, title: str, about: str = "", simulated: bool = False
         data["remarks"] = data["remarks"] + ["This recording is very long. The page shows its first part, the command line shows all of it."]
         data["sentences"] = [s for s in data["sentences"] if s["end"] < limit]
         data["total"] = limit
-    data |= dict(title=title, about=about, simulated=simulated)
+    data |= dict(id=id, title=title, about=about, simulated=simulated)
     for wire, channel in zip(data["wires"], recording.channels):
         edges = channel.edges[channel.edges < limit]
         wire["initial"] = int(channel.initial)

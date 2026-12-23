@@ -20,7 +20,7 @@ def main() -> int:
     try:
         if options.demo:
             demo = next(d for d in demos.DEMOS if d.id == options.demo)
-            data = payload(analyze(demos.recording(demo.id)), demo.title, demo.about, simulated=True)
+            data = payload(analyze(demos.recording(demo.id)), demo.title, demo.about, simulated=True, id=demo.id)
         else:
             data = payload(analyze(read(sys.stdin.buffer.read(), options.rate)), options.title)
     except BadRecording as problem:

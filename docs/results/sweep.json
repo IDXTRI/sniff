@@ -44,7 +44,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.33
+   "slowest": 0.26
   },
   "0.2 V": {
    "recordings": 34,
@@ -90,7 +90,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.32
+   "slowest": 0.25
   },
   "0.3 V": {
    "recordings": 34,
@@ -136,7 +136,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.32
+   "slowest": 0.26
   },
   "0.4 V": {
    "recordings": 34,
@@ -182,7 +182,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.39
+   "slowest": 0.34
   },
   "0.5 V": {
    "recordings": 34,
@@ -228,7 +228,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.44
+   "slowest": 0.3
   },
   "0.6 V": {
    "recordings": 34,
@@ -274,7 +274,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.57
+   "slowest": 0.46
   },
   "0.7 V": {
    "recordings": 34,
@@ -320,7 +320,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.47
+   "slowest": 0.43
   },
   "0.8 V": {
    "recordings": 34,
@@ -366,7 +366,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.62
+   "slowest": 0.47
   },
   "1.0 V": {
    "recordings": 34,
@@ -412,7 +412,7 @@
     "likely": 0,
     "guess": 1
    },
-   "slowest": 0.52
+   "slowest": 0.36
   },
   "all": {
    "recordings": 306,
@@ -458,7 +458,7 @@
     "likely": 0,
     "guess": 1
    },
-   "slowest": 0.62
+   "slowest": 0.47
   }
  },
  "rows": [

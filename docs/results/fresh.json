@@ -44,7 +44,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.22
+   "slowest": 0.19
   },
   "noise": {
    "recordings": 55,
@@ -90,7 +90,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.26
+   "slowest": 0.23
   },
   "jitter": {
    "recordings": 34,
@@ -136,7 +136,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.44
+   "slowest": 0.32
   },
   "slow edges": {
    "recordings": 34,
@@ -182,7 +182,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.43
+   "slowest": 0.34
   },
   "missing samples": {
    "recordings": 34,
@@ -228,7 +228,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.78
+   "slowest": 0.3
   },
   "low rate": {
    "recordings": 34,
@@ -274,7 +274,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.25
+   "slowest": 0.16
   },
   "starts in the middle": {
    "recordings": 34,
@@ -320,7 +320,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.32
+   "slowest": 0.15
   },
   "crosstalk": {
    "recordings": 34,
@@ -366,7 +366,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.38
+   "slowest": 0.27
   },
   "clock stretching": {
    "recordings": 22,
@@ -412,7 +412,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.36
+   "slowest": 0.26
   },
   "late wire": {
    "recordings": 34,
@@ -458,7 +458,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.48
+   "slowest": 0.27
   },
   "odd speed": {
    "recordings": 34,
@@ -504,7 +504,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.35
+   "slowest": 0.23
   },
   "unusual serial format": {
    "recordings": 4,
@@ -550,7 +550,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.09
+   "slowest": 0.05
   },
   "two buses": {
    "recordings": 34,
@@ -596,7 +596,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.42
+   "slowest": 0.4
   },
   "everything a little": {
    "recordings": 34,
@@ -642,7 +642,7 @@
     "likely": 0,
     "guess": 0
    },
-   "slowest": 0.27
+   "slowest": 0.23
   },
   "hopeless rate": {
    "recordings": 34,
@@ -686,9 +686,9 @@
    "setup_wrong": {
     "known": 0,
     "likely": 2,
-    "guess": 2
+    "guess": 0
    },
-   "slowest": 0.08
+   "slowest": 0.06
   },
   "all": {
    "recordings": 510,
@@ -732,9 +732,9 @@
    "setup_wrong": {
     "known": 0,
     "likely": 2,
-    "guess": 2
+    "guess": 0
    },
-   "slowest": 0.78
+   "slowest": 0.4
   }
  },
  "rows": [
@@ -16581,12 +16581,8 @@
    "chip_right": {},
    "chip_wrong": {},
    "chip_unknown": 1,
-   "setup_wrong": {
-    "guess": 1
-   },
-   "mistakes": [
-    "setup guess: uart {'tx': 3} 122986 None 8N1, truth i2c {'sda': 0, 'scl': 3} 400000 None None"
-   ]
+   "setup_wrong": {},
+   "mistakes": []
   },
   {
    "name": "fresh-too-slow/hopeless rate/lis3dh/0",
@@ -16995,12 +16991,8 @@
    "chip_right": {},
    "chip_wrong": {},
    "chip_unknown": 1,
-   "setup_wrong": {
-    "guess": 1
-   },
-   "mistakes": [
-    "setup guess: uart {'tx': 0} 79597 None 8N1, truth i2c {'scl': 0, 'sda': 1} 100000 None None"
-   ]
+   "setup_wrong": {},
+   "mistakes": []
   },
   {
    "name": "fresh-too-slow/hopeless rate/mcp3008/0",
