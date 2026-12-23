@@ -19,7 +19,7 @@ from .recording import Channel, Recording
 FILTERS = (0, 1, 2, 3, 5, 8, 12, 18)
 BAUDS = (300, 600, 1200, 2400, 4800, 9600, 14400, 19200, 28800, 31250, 38400, 57600, 74880, 115200, 230400, 250000, 460800,
          500000, 921600, 1000000)
-MAX_EDGES = 400_000
+MAX_EDGES = 30_000  # changes per wire that are used to find the setup
 ENOUGH = 0.62  # share of the traffic that has to follow the rules
 
 
@@ -55,27 +55,21 @@ def survey(recording: Recording) -> Survey:
     options: list[Found] = []
     remarks: list[str] = []
     active = [i for i, c in enumerate(recording.channels) if len(c.edges) > 3]
-    if any(len(recording.channels[i].edges) > MAX_EDGES for i in active):
-        remarks.append(f"Only the first {MAX_EDGES} changes of each wire were used to find the setup.")
     steady = {i: wave for i in active if (wave := square_wave(recording, i))}
-    seen: set[tuple] = set()
-    for half in FILTERS:
-        view = [_short(c) for c in recording.filtered(half).channels]
-        mark = tuple(len(c.edges) for c in view)
-        if mark in seen and half:
-            continue
-        seen.add(mark)
-        lively = [i for i in active if len(view[i].edges) > 3]
-        options += _all_i2c(view, lively, recording.total, half)
-        options += _all_spi(view, lively, recording.total, half)
-        options += _all_uart(view, [i for i in lively if i not in steady], recording, half)
-
     chosen: list[Found] = []
     taken: set[int] = set()
-    for option in sorted(options, key=lambda o: -o.rank):
-        if option.score >= ENOUGH and not taken & set(option.wires.values()):
-            chosen.append(option)
-            taken |= set(option.wires.values())
+    begin, waiting = 0, list(active)
+    for _ in range(4):
+        part, end = _stretch(recording, waiting, begin)
+        for option in sorted(_all_options(part, waiting, steady), key=lambda o: -o.rank):
+            if option.score >= ENOUGH and not taken & set(option.wires.values()):
+                chosen.append(option)
+                taken |= set(option.wires.values())
+        # In a long recording, wires that were still quiet get their own look later on.
+        waiting = [i for i in waiting if i not in taken and len(part.channels[i].edges) < 40 and recording.channels[i].edges[-1] >= end]
+        if not waiting:
+            break
+        begin = max(end, min(int(e[np.searchsorted(e, end)]) for e in (recording.channels[i].edges for i in waiting)) - 1000)
     for found in chosen:
         _finish(found, recording)
     chosen = [f for f in chosen if f.messages]
@@ -94,8 +88,41 @@ def survey(recording: Recording) -> Survey:
     return Survey(chosen, idle, remarks)
 
 
-def _short(channel: Channel) -> Channel:
-    return Channel(channel.name, channel.initial, channel.edges[:MAX_EDGES]) if len(channel.edges) > MAX_EDGES else channel
+def _all_options(recording: Recording, wires: list[int], steady: dict) -> list[Found]:
+    options: list[Found] = []
+    seen: set[tuple] = set()
+    for half in FILTERS:
+        view = recording.filtered(half).channels
+        mark = tuple(len(c.edges) for c in view)
+        if mark in seen and half:
+            continue
+        seen.add(mark)
+        lively = [i for i in wires if len(view[i].edges) > 3]
+        options += _all_i2c(view, lively, recording.total, half)
+        options += _all_spi(view, lively, recording.total, half)
+        options += _all_uart(view, [i for i in lively if i not in steady], recording, half)
+    return options
+
+
+def _stretch(recording: Recording, wires: list[int], begin: int) -> tuple[Recording, int]:
+    """The piece from ``begin`` on that is long enough to find the setup, and where it ends.
+
+    All wires are cut at the same moment, or their edges would no longer belong together.
+    """
+    most = MAX_EDGES if len(wires) <= 6 else MAX_EDGES // 5
+    end = recording.total
+    for i in wires:
+        edges = recording.channels[i].edges
+        last = int(np.searchsorted(edges, begin)) + most
+        if last < len(edges):
+            end = min(end, int(edges[last]))
+    if begin == 0 and end == recording.total:
+        return recording, end
+    channels = []
+    for i, c in enumerate(recording.channels):
+        a, b = np.searchsorted(c.edges, [begin + 1, end]) if i in wires else (0, 0)
+        channels.append(Channel(c.name, int(c.level_at(begin)), c.edges[a:b] - begin))
+    return Recording(recording.rate, end - begin, channels), end
 
 
 # ---------------------------------------------------------------- I2C

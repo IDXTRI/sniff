@@ -325,6 +325,26 @@ def uart_bits(channel: Channel, raw: Channel, serial: Serial, total: int, limit:
     return starts, level.mean(a, b)
 
 
+def _judge_characters(starts: np.ndarray, level: "Integral", edges: np.ndarray, serial: Serial) -> tuple[np.ndarray, np.ndarray]:
+    """The bits of a character that begins at each of these moments, and whether it is a good one."""
+    slots = np.arange(serial.length)
+    rows = level.mean(starts[:, None] + (slots + 0.25) * serial.bit, starts[:, None] + (slots + 0.75) * serial.bit)
+    bits = rows > 0.5
+    fine = ~bits[:, 0] & bits[:, -1] & np.all(np.abs(rows - 0.5) > 0.15, axis=1)
+    if serial.parity != "N":
+        fine &= bits[:, 1:-1].sum(axis=1) % 2 == (0 if serial.parity == "E" else 1)
+    # Edges belong between the bits, not inside them.
+    first = np.searchsorted(edges, starts + 0.5 * serial.bit)
+    last = np.searchsorted(edges, starts + (serial.length - 0.5) * serial.bit)
+    deepest = int((last - first).max(initial=0))
+    for k in range(min(deepest, 40)):
+        at = first + k
+        here = at < last
+        steps = (edges[at[here]] - starts[here]) / serial.bit
+        fine[here] &= np.abs(steps - np.round(steps)) < 0.36
+    return rows, fine
+
+
 def _aligned(channel: Channel, raw: Channel, serial: Serial, total: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Like uart_bits, but finds its place again after an error.
 
@@ -335,36 +355,30 @@ def _aligned(channel: Channel, raw: Channel, serial: Serial, total: int) -> tupl
     """
     _, falls = split_edges(channel)
     level = Integral(raw, total)
-    slots = np.arange(serial.length)
     frame, edges = serial.length * serial.bit, channel.edges
 
-    def look(at: int) -> tuple[np.ndarray, bool]:
-        row = level.mean(at + (slots + 0.25) * serial.bit, at + (slots + 0.75) * serial.bit)
-        bits = row > 0.5
-        fine = not bits[0] and bits[-1] and np.all(np.abs(row - 0.5) > 0.15)
-        if fine and serial.parity != "N":
-            fine = int(bits[1:-1].sum()) % 2 == (0 if serial.parity == "E" else 1)
-        if fine:  # edges belong between the bits, not inside them
-            a, b = np.searchsorted(edges, [at + 0.5 * serial.bit, at + frame - 0.5 * serial.bit])
-            steps = (edges[a:b] - at) / serial.bit
-            fine = bool(np.all(np.abs(steps - np.round(steps)) < 0.36))
-        return row, bool(fine)
+    # Every falling edge is judged as if a character began there. The walk below only picks among them.
+    room = falls[falls + frame <= total + 0.3 * serial.bit]
+    after = np.searchsorted(falls, room + frame - 0.4 * serial.bit).tolist()
+    row_at, fine_at = np.empty((len(room), serial.length)), np.empty(len(room), dtype=bool)
+    for a in range(0, len(room), 50_000):
+        part = slice(a, a + 50_000)
+        row_at[part], fine_at[part] = _judge_characters(room[part], level, edges, serial)
+    fine_at = fine_at.tolist()
 
     def run_length(i: int, most: int = 10) -> int:
         good = 0
-        while good < most and i < len(falls) and falls[i] + frame <= total + 0.3 * serial.bit:
-            if not look(falls[i])[1]:
+        while good < most and i < len(room):
+            if not fine_at[i]:
                 return good
             good += 1
-            i = int(np.searchsorted(falls, falls[i] + frame - 0.4 * serial.bit))
+            i = after[i]
         return most if i >= len(falls) else good
 
     starts, rows, sure = [], [], []
     i, lost = 0, bool(len(falls)) and falls[0] < frame
-    while i < len(falls):
+    while i < len(room):
         at = falls[i]
-        if at + frame > total + 0.3 * serial.bit:
-            break
         rested = i == 0 or at - edges[max(np.searchsorted(edges, at) - 1, 0)] > 0.95 * frame
         if rested and i:
             lost = False
@@ -372,10 +386,10 @@ def _aligned(channel: Channel, raw: Channel, serial: Serial, total: int) -> tupl
             until = int(np.searchsorted(falls, at + 2 * frame))
             options = [run_length(k) for k in range(i, max(until, i + 1))]
             i += int(np.argmax(options))
-            at, lost = falls[i], False
-            if at + frame > total + 0.3 * serial.bit:
+            if i >= len(room):
                 break
-        row, fine = look(at)
+            at, lost = falls[i], False
+        row, fine = row_at[i], fine_at[i]
         if not fine and starts and not rested:
             # The place may have been lost long before this error. If another way to cut the text into
             # characters begins further back and reads past this point, that one is right.
@@ -400,7 +414,7 @@ def _aligned(channel: Channel, raw: Channel, serial: Serial, total: int) -> tupl
             lost = True
             i += 1
         else:
-            i = int(np.searchsorted(falls, at + frame - 0.4 * serial.bit))
+            i = after[i]
     return np.array(starts, dtype=float), np.array(rows).reshape(-1, serial.length), np.array(sure, dtype=bool)
 
 
