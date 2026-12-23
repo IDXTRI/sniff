@@ -16,7 +16,7 @@
   "power_on_register": "0x00",
   "readings": [
     {"at": "0x00", "length": 2, "say": "It is {temperature}.", "fields": [
-      {"quantity": "temperature", "unit": "°C", "bits": [15, 5], "signed": true, "scale": 0.125, "digits": 3, "range": [-55, 125]}]},
+      {"quantity": "temperature", "unit": "°C", "bits": [15, 5], "signed": true, "scale": 0.125, "digits": 3, "range": [-55, 128]}]},
     {"at": "0x02", "length": 2, "say": "The alarm switches off below {lower limit}.", "fields": [
       {"quantity": "lower limit", "unit": "°C", "bits": [15, 7], "signed": true, "scale": 0.5, "digits": 1, "range": [-55, 125]}]},
     {"at": "0x03", "length": 2, "say": "The alarm goes on above {upper limit}.", "fields": [
