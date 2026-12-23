@@ -197,6 +197,8 @@ def _all_spi(view: list[Channel], wires: list[int], total: int, half: int) -> li
             for name, wire in zip(("data a", "data b"), sorted(keep)):
                 names[name] = wire
             weight = min(covered / 2, evidence * 4) * (1.0 if cs is not None else 0.35) * 2
+            if len(keep) == 2:
+                weight *= 1.1  # of two readings that fit equally well, the one that explains more wires
             best.append(Found("spi", names, (0.5 * fit + 0.5 * quality) * (0.95 if against else 1), weight, half, mode=idle_level * 2 + late))
     return best
 
